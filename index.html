@@ -29,9 +29,10 @@
 
         html, body {
             width: 100%;
-            height: 100%;
+            min-height: 100%;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -81,17 +82,37 @@
             background: #f5f5f5;
             border-radius: 15px;
             padding: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
         }
 
         .form-section h2 {
-            color: #11181c;
             font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 15px;
             color: #0a7ea4;
+        }
+
+        .btn-remove {
+            flex: none;
+            background: transparent;
+            color: #ef4444;
+            border: 1.5px solid #f3c4c4;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .btn-remove:hover {
+            background: #fee;
         }
 
         .input-group {
@@ -118,6 +139,7 @@
 
         .input-wrapper input {
             flex: 1;
+            min-width: 0;
             padding: 12px 15px;
             border: 1.5px solid #e5e7eb;
             border-radius: 10px;
@@ -164,6 +186,23 @@
             cursor: pointer;
             transition: all 0.3s ease;
             font-family: inherit;
+        }
+
+        .btn-add {
+            width: 100%;
+            margin-bottom: 20px;
+            background: transparent;
+            color: #0a7ea4;
+            border: 2px dashed #0a7ea4;
+        }
+
+        .btn-add:hover {
+            background: #f0f9ff;
+            transform: translateY(-2px);
+        }
+
+        .btn-add:active {
+            transform: translateY(0);
         }
 
         .btn-clear {
@@ -251,12 +290,34 @@
             line-height: 1.6;
         }
 
+        .result-details:empty {
+            display: none;
+        }
+
         .result-details p {
             margin-bottom: 5px;
         }
 
         .result-details p:last-child {
             margin-bottom: 0;
+        }
+
+        .segment-detail {
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .segment-detail-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .total-line {
+            font-size: 15px;
         }
 
         .info-box {
@@ -318,6 +379,10 @@
         }
 
         @media (max-width: 480px) {
+            html, body {
+                padding: 10px;
+            }
+
             .container {
                 padding: 20px;
                 border-radius: 15px;
@@ -335,12 +400,18 @@
                 padding: 12px 16px;
                 font-size: 15px;
             }
+
+            .btn-remove {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
         }
 
         /* Modo escuro */
         @media (prefers-color-scheme: dark) {
             html, body {
                 background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+                background-attachment: fixed;
             }
 
             .container {
@@ -372,6 +443,18 @@
                 background: #444;
             }
 
+            .btn-add:hover {
+                background: rgba(10, 126, 164, 0.15);
+            }
+
+            .btn-remove {
+                border-color: #6b2b2b;
+            }
+
+            .btn-remove:hover {
+                background: rgba(239, 68, 68, 0.15);
+            }
+
             .input-label, .info-text {
                 color: #ecedee;
             }
@@ -399,49 +482,20 @@
 
         <div class="error-message" id="errorMessage"></div>
 
-        <div class="form-section">
-            <h2>Dados da Tubulação</h2>
-            
-            <div class="input-group">
-                <label class="input-label">Diâmetro da tubulação</label>
-                <div class="input-wrapper">
-                    <input 
-                        type="number" 
-                        id="diameter" 
-                        placeholder="Ex: 150" 
-                        min="1"
-                        max="999"
-                        step="0.1"
-                    >
-                    <div class="input-unit">milímetros</div>
-                </div>
-            </div>
+        <!-- Lista de trechos de tubulação (gerada dinamicamente) -->
+        <div id="segmentsList"></div>
 
-            <div class="input-group">
-                <label class="input-label">Extensão da tubulação</label>
-                <div class="input-wrapper">
-                    <input 
-                        type="number" 
-                        id="extension" 
-                        placeholder="Ex: 250" 
-                        min="1"
-                        max="9999"
-                        step="0.1"
-                    >
-                    <div class="input-unit">metros</div>
-                </div>
-            </div>
-        </div>
+        <button class="btn-add" type="button" onclick="addSegment(true)">+ Adicionar trecho</button>
 
         <div class="button-group">
-            <button class="btn-clear" onclick="clearForm()">Limpar</button>
-            <button class="btn-calculate" onclick="calculateVolume()">Calcular</button>
+            <button class="btn-clear" type="button" onclick="clearForm()">Limpar</button>
+            <button class="btn-calculate" type="button" onclick="calculateVolume()">Calcular</button>
         </div>
 
         <div class="result-section" id="resultSection">
-            <div class="result-label">Volume de Nitrogênio Necessário</div>
+            <div class="result-label">Volume Total de Nitrogênio Necessário</div>
             <div class="result-value" id="resultValue">0 m³</div>
-            <div class="result-unit">metros cúbicos</div>
+            <div class="result-unit" id="resultUnit">metros cúbicos</div>
             <div class="result-details" id="resultDetails"></div>
         </div>
 
@@ -453,11 +507,14 @@
         </div>
 
         <div class="footer">
-            <p>Cálculo Nitrogênio v1.0</p>
+            <p>Cálculo Nitrogênio v2.0</p>
         </div>
     </div>
 
     <script>
+        // Contador para gerar IDs únicos de cada trecho
+        let segmentCounter = 0;
+
         // Função para arredondar para o múltiplo de 100 superior
         function roundUpTo100(value) {
             return Math.ceil(value / 100) * 100;
@@ -493,89 +550,261 @@
             }
         }
 
-        // Função para calcular o volume
+        // Formata número para exibição (máx. 2 casas decimais)
+        function fmt(value) {
+            return Number.isInteger(value) ? String(value) : value.toFixed(2);
+        }
+
+        // Adiciona um novo trecho de tubulação
+        function addSegment(focus) {
+            segmentCounter++;
+            const id = segmentCounter;
+
+            const section = document.createElement('div');
+            section.className = 'form-section segment';
+            section.dataset.id = id;
+            section.innerHTML = `
+                <div class="section-header">
+                    <h2 class="segment-title">Trecho</h2>
+                    <button class="btn-remove" type="button" title="Remover trecho">✕ Remover</button>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="diameter-${id}">Diâmetro da tubulação</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="diameter-${id}" 
+                            class="input-diameter"
+                            placeholder="Ex: 150" 
+                            min="1"
+                            max="999"
+                            step="0.1"
+                            inputmode="decimal"
+                        >
+                        <div class="input-unit">milímetros</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="extension-${id}">Extensão da tubulação</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="extension-${id}" 
+                            class="input-extension"
+                            placeholder="Ex: 250" 
+                            min="1"
+                            max="9999"
+                            step="0.1"
+                            inputmode="decimal"
+                        >
+                        <div class="input-unit">metros</div>
+                    </div>
+                </div>
+            `;
+
+            // Remover trecho
+            section.querySelector('.btn-remove').addEventListener('click', function() {
+                removeSegment(section);
+            });
+
+            // Enter no diâmetro → vai para a extensão
+            const diameterEl = section.querySelector('.input-diameter');
+            const extensionEl = section.querySelector('.input-extension');
+
+            diameterEl.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    extensionEl.focus();
+                }
+            });
+
+            // Enter na extensão → vai para o próximo trecho ou calcula
+            extensionEl.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const next = section.nextElementSibling;
+                    if (next) {
+                        next.querySelector('.input-diameter').focus();
+                    } else {
+                        calculateVolume();
+                    }
+                }
+            });
+
+            document.getElementById('segmentsList').appendChild(section);
+            updateSegmentTitles();
+
+            if (focus) {
+                diameterEl.focus();
+                section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Remove um trecho (sempre mantém pelo menos um)
+        function removeSegment(section) {
+            const list = document.getElementById('segmentsList');
+            if (list.children.length <= 1) return;
+            section.remove();
+            updateSegmentTitles();
+            document.getElementById('resultSection').classList.remove('show');
+        }
+
+        // Renumera os títulos e mostra/oculta botões de remover
+        function updateSegmentTitles() {
+            const segments = document.querySelectorAll('#segmentsList .segment');
+            const onlyOne = segments.length === 1;
+            segments.forEach(function(seg, index) {
+                seg.querySelector('.segment-title').textContent =
+                    onlyOne ? 'Dados da Tubulação' : 'Trecho ' + (index + 1);
+                seg.querySelector('.btn-remove').style.display = onlyOne ? 'none' : '';
+            });
+        }
+
+        // Calcula o volume de um único trecho (mesmas regras da versão original)
+        function calculateSegment(diameter, extension) {
+            // Regra: diâmetro <= 63 mm E extensão <= 200 m → não precisa de nitrogênio
+            if (diameter <= 63 && extension <= 200) {
+                return { exempt: true, volume: 0 };
+            }
+
+            const roundedExtension = roundUpTo100(extension);
+            const units = roundedExtension / 100;
+            const multiplier = getMultiplier(diameter);
+            const volume = units * multiplier;
+
+            return {
+                exempt: false,
+                roundedExtension: roundedExtension,
+                units: units,
+                multiplier: multiplier,
+                volume: volume,
+                diameterRange: getDiameterRange(diameter)
+            };
+        }
+
+        // Função principal: calcula todos os trechos e soma o total
         function calculateVolume() {
             const errorMessage = document.getElementById('errorMessage');
             const resultSection = document.getElementById('resultSection');
             const resultValue = document.getElementById('resultValue');
+            const resultUnit = document.getElementById('resultUnit');
             const resultDetails = document.getElementById('resultDetails');
 
             // Limpar mensagem de erro
             errorMessage.classList.remove('show');
             errorMessage.textContent = '';
 
-            // Obter valores dos inputs
-            const diameterInput = document.getElementById('diameter').value.trim();
-            const extensionInput = document.getElementById('extension').value.trim();
+            const segments = document.querySelectorAll('#segmentsList .segment');
+            const results = [];
 
-            // Validar inputs
-            if (!diameterInput || !extensionInput) {
-                showError('Por favor, preencha todos os campos');
-                resultSection.classList.remove('show');
-                return;
+            for (let i = 0; i < segments.length; i++) {
+                const seg = segments[i];
+                const label = segments.length > 1 ? ` (Trecho ${i + 1})` : '';
+                const diameterInput = seg.querySelector('.input-diameter').value.trim();
+                const extensionInput = seg.querySelector('.input-extension').value.trim();
+
+                // Validar inputs
+                if (!diameterInput || !extensionInput) {
+                    return failWith('Por favor, preencha todos os campos' + label, seg);
+                }
+
+                const diameter = parseFloat(diameterInput);
+                const extension = parseFloat(extensionInput);
+
+                // Validar valores numéricos
+                if (isNaN(diameter) || isNaN(extension) || diameter <= 0 || extension <= 0) {
+                    return failWith('Por favor, insira valores numéricos válidos e maiores que zero' + label, seg);
+                }
+
+                // Validar limites
+                if (diameter > 999) {
+                    return failWith('Diâmetro deve ser menor que 1000 mm' + label, seg);
+                }
+
+                if (extension > 9999) {
+                    return failWith('Extensão deve ser menor que 10000 m' + label, seg);
+                }
+
+                const r = calculateSegment(diameter, extension);
+                r.diameter = diameter;
+                r.extension = extension;
+                results.push(r);
             }
 
-            const diameter = parseFloat(diameterInput);
-            const extension = parseFloat(extensionInput);
+            const total = results.reduce(function(sum, r) { return sum + r.volume; }, 0);
+            const allExempt = results.every(function(r) { return r.exempt; });
 
-            // Validar valores numéricos
-            if (isNaN(diameter) || isNaN(extension) || diameter <= 0 || extension <= 0) {
-                showError('Por favor, insira valores numéricos válidos e maiores que zero');
-                resultSection.classList.remove('show');
-                return;
-            }
-
-            // Validar limites
-            if (diameter > 999) {
-                showError('Diâmetro deve ser menor que 1000 mm');
-                resultSection.classList.remove('show');
-                return;
-            }
-
-            if (extension > 9999) {
-                showError('Extensão deve ser menor que 10000 m');
-                resultSection.classList.remove('show');
-                return;
-            }
-
-            // NOVA REGRA: diâmetro <= 63 mm E extensão <= 200 m → não precisa de nitrogênio
-            if (diameter <= 63 && extension <= 200) {
+            // Nenhum trecho precisa de nitrogênio
+            if (allExempt) {
                 resultValue.textContent = 'Não é necessário nitrogênio';
-                resultDetails.innerHTML = '';
-                document.querySelector('.result-unit').style.display = 'none';
+                resultUnit.style.display = 'none';
+                resultDetails.innerHTML = results.length > 1
+                    ? '<p>Todos os trechos têm diâmetro ≤ 63 mm e extensão ≤ 200 m.</p>'
+                    : '';
                 resultSection.classList.add('show');
-                return; // interrompe o cálculo
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
             }
-            document.querySelector('.result-unit').style.display = '';
 
-            // Passo 1: Arredondar extensão para múltiplo de 100 superior
-            const roundedExtension = roundUpTo100(extension);
+            resultUnit.style.display = '';
+            resultValue.textContent = total.toFixed(2) + ' m³';
 
-            // Passo 2: Calcular unidades (extensão arredondada / 100)
-            const units = roundedExtension / 100;
+            // Montar detalhes
+            let html = '';
 
-            // Passo 3: Obter multiplicador baseado no diâmetro
-            const multiplier = getMultiplier(diameter);
+            if (results.length === 1) {
+                // Um único trecho: mesmo detalhamento da versão original
+                const r = results[0];
+                html = `
+                    <p><strong>Extensão original:</strong> ${r.extension.toFixed(2)} m</p>
+                    <p><strong>Extensão arredondada:</strong> ${r.roundedExtension} m</p>
+                    <p><strong>Unidades (÷100):</strong> ${r.units}</p>
+                    <p><strong>Diâmetro:</strong> ${r.diameter.toFixed(2)} mm (${r.diameterRange})</p>
+                    <p><strong>Fator multiplicador:</strong> ${r.multiplier}</p>
+                    <p><strong>Cálculo:</strong> ${r.units} × ${r.multiplier} = ${r.volume.toFixed(2)} m³</p>
+                `;
+            } else {
+                results.forEach(function(r, i) {
+                    if (r.exempt) {
+                        html += `
+                            <div class="segment-detail">
+                                <div class="segment-detail-title">Trecho ${i + 1}</div>
+                                <p>${fmt(r.diameter)} mm × ${fmt(r.extension)} m</p>
+                                <p><strong>Não é necessário nitrogênio</strong> (≤ 63 mm e ≤ 200 m) = 0,00 m³</p>
+                            </div>
+                        `;
+                    } else {
+                        html += `
+                            <div class="segment-detail">
+                                <div class="segment-detail-title">Trecho ${i + 1}</div>
+                                <p><strong>Diâmetro:</strong> ${fmt(r.diameter)} mm (${r.diameterRange})</p>
+                                <p><strong>Extensão:</strong> ${fmt(r.extension)} m → ${r.roundedExtension} m</p>
+                                <p><strong>Cálculo:</strong> ${r.units} × ${r.multiplier} = ${r.volume.toFixed(2)} m³</p>
+                            </div>
+                        `;
+                    }
+                });
 
-            // Passo 4: Calcular volume final
-            const volume = units * multiplier;
+                const sumExpr = results.map(function(r) { return r.volume.toFixed(2); }).join(' + ');
+                html += `<p class="total-line"><strong>Total:</strong> ${sumExpr} = ${total.toFixed(2)} m³</p>`;
+            }
 
-            // Obter faixa de diâmetro
-            const diameterRange = getDiameterRange(diameter);
-
-            // Exibir resultado
-            resultValue.textContent = volume.toFixed(2) + ' m³';
-
-            resultDetails.innerHTML = `
-                <p><strong>Extensão original:</strong> ${extension.toFixed(2)} m</p>
-                <p><strong>Extensão arredondada:</strong> ${roundedExtension} m</p>
-                <p><strong>Unidades (÷100):</strong> ${units}</p>
-                <p><strong>Diâmetro:</strong> ${diameter.toFixed(2)} mm (${diameterRange})</p>
-                <p><strong>Fator multiplicador:</strong> ${multiplier}</p>
-                <p><strong>Cálculo:</strong> ${units} × ${multiplier} = ${volume.toFixed(2)} m³</p>
-            `;
-
+            resultDetails.innerHTML = html;
             resultSection.classList.add('show');
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Exibe erro, esconde resultado e foca no trecho com problema
+        function failWith(message, segment) {
+            showError(message);
+            document.getElementById('resultSection').classList.remove('show');
+            if (segment) {
+                const empty = Array.from(segment.querySelectorAll('input')).find(function(el) {
+                    return !el.value.trim();
+                });
+                (empty || segment.querySelector('input')).focus();
+            }
+            document.getElementById('errorMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         // Função para exibir erro
@@ -585,27 +814,17 @@
             errorMessage.classList.add('show');
         }
 
-        // Função para limpar o formulário
+        // Função para limpar o formulário (volta a ter um único trecho)
         function clearForm() {
-            document.getElementById('diameter').value = '';
-            document.getElementById('extension').value = '';
+            document.getElementById('segmentsList').innerHTML = '';
+            addSegment(false);
             document.getElementById('resultSection').classList.remove('show');
             document.getElementById('errorMessage').classList.remove('show');
-            document.getElementById('diameter').focus();
+            document.querySelector('#segmentsList .input-diameter').focus();
         }
 
-        // Permitir calcular com Enter
-        document.getElementById('diameter').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                document.getElementById('extension').focus();
-            }
-        });
-
-        document.getElementById('extension').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                calculateVolume();
-            }
-        });
+        // Cria o primeiro trecho
+        addSegment(false);
 
         // Registrar Service Worker para PWA (offline)
         if ('serviceWorker' in navigator) {
@@ -632,7 +851,7 @@
 
         // Focar no primeiro input ao carregar
         window.addEventListener('load', function() {
-            document.getElementById('diameter').focus();
+            document.querySelector('#segmentsList .input-diameter').focus();
         });
     </script>
 </body>
