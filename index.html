@@ -61,10 +61,129 @@
         }
 
         .header {
+            position: relative;
             text-align: center;
             margin-bottom: 30px;
             border-bottom: 2px solid #0a7ea4;
-            padding-bottom: 20px;
+            padding: 0 46px 20px;
+        }
+
+        /* Menu de navegação */
+        .menu-toggle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            flex: none;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            background: #f0f9ff;
+            border: 1.5px solid #cde8f2;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: #0a7ea4;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        .menu-list {
+            display: none;
+            position: absolute;
+            top: 48px;
+            left: 0;
+            z-index: 10;
+            min-width: 260px;
+            max-width: calc(100vw - 60px);
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 6px;
+            list-style: none;
+            text-align: left;
+            animation: slideDown 0.2s ease-out;
+        }
+
+        .menu-list.show {
+            display: block;
+        }
+
+        .menu-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: #11181c;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .menu-item:hover {
+            background: #f0f9ff;
+        }
+
+        .menu-item.active {
+            background: #0a7ea4;
+            color: white;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Status Aprovado / Reprovado */
+        .status-badge {
+            display: inline-block;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .status-badge.approved {
+            color: #15803d;
+        }
+
+        .status-badge.rejected {
+            color: #b91c1c;
+        }
+
+        .result-section.approved {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        }
+
+        .result-section.rejected {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
         }
 
         .header h1 {
@@ -342,6 +461,14 @@
             line-height: 1.5;
         }
 
+        .info-text .formula {
+            display: inline-block;
+            margin: 4px 0 8px;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 15px;
+        }
+
         .error-message {
             background: #fee;
             border-left: 4px solid #ef4444;
@@ -467,6 +594,29 @@
                 background: rgba(10, 126, 164, 0.1);
             }
 
+            .menu-toggle {
+                background: #2a2a2a;
+                border-color: #444;
+            }
+
+            .menu-list {
+                background: #2a2a2a;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            }
+
+            .menu-item {
+                color: #ecedee;
+            }
+
+            .menu-item:hover {
+                background: rgba(10, 126, 164, 0.2);
+            }
+
+            .menu-item.active {
+                background: #0a7ea4;
+                color: white;
+            }
+
             .footer {
                 color: #666;
             }
@@ -476,9 +626,19 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Cálculo de Nitrogênio</h1>
-            <p>Volume em tubulações</p>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu-list" id="menuList">
+                <li><button class="menu-item active" type="button" data-tab="tab-nitrogenio" onclick="showTab('tab-nitrogenio')">Cálculo Nitrogênio</button></li>
+                <li><button class="menu-item" type="button" data-tab="tab-estanqueidade" onclick="showTab('tab-estanqueidade')">Calculo Validação Teste de Estanqueidade</button></li>
+            </ul>
+            <h1 id="headerTitle">Cálculo de Nitrogênio</h1>
+            <p id="headerSubtitle">Volume em tubulações</p>
         </div>
+
+        <!-- ===== ABA 1: CÁLCULO NITROGÊNIO ===== -->
+        <div class="tab-panel active" id="tab-nitrogenio">
 
         <div class="error-message" id="errorMessage"></div>
 
@@ -506,8 +666,89 @@
             </div>
         </div>
 
+        </div>
+        <!-- ===== FIM ABA 1 ===== -->
+
+        <!-- ===== ABA 2: VALIDAÇÃO TESTE DE ESTANQUEIDADE ===== -->
+        <div class="tab-panel" id="tab-estanqueidade">
+
+            <div class="error-message" id="errorMessageEst"></div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Dados do Teste</h2>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="p1">Pressão Inicial (bar)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="p1" class="est-input" placeholder="Ex: 7" step="0.001" inputmode="decimal">
+                        <div class="input-unit">bar</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="pFinal">Pressão Final (bar)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="pFinal" class="est-input" placeholder="Ex: 6.9" step="0.001" inputmode="decimal">
+                        <div class="input-unit">bar</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="pAtm">Pressão Atmosférica (bar)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="pAtm" class="est-input" placeholder="Ex: 1.013" step="0.001" inputmode="decimal">
+                        <div class="input-unit">bar</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="t1">Temperatura Inicial (ºC)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="t1" class="est-input" placeholder="Ex: 25" step="0.1" inputmode="decimal">
+                        <div class="input-unit">ºC</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="t2">Temperatura Final (ºC)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="t2" class="est-input" placeholder="Ex: 20" step="0.1" inputmode="decimal">
+                        <div class="input-unit">ºC</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-clear" type="button" onclick="clearEstanqueidade()">Limpar</button>
+                <button class="btn-calculate" type="button" onclick="calculateEstanqueidade()">Calcular</button>
+            </div>
+
+            <div class="result-section" id="resultSectionEst">
+                <div class="result-label">Pressão Calculada (bar)</div>
+                <div class="result-value" id="resultValueEst">0 bar</div>
+                <div class="status-badge" id="statusEst">—</div>
+                <div class="result-details" id="resultDetailsEst"></div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">ℹ</div>
+                <div class="info-text">
+                    <strong>Fórmula original:</strong><br>
+                    <span class="formula">P<sub>2,man</sub> = ((P<sub>1,man</sub> + P<sub>atm</sub>) × (T<sub>2</sub> + 273,15) ÷ (T<sub>1</sub> + 273,15)) − P<sub>atm</sub></span><br>
+                    <strong>Fórmula:</strong> Pressão Calculada = ((Pressão Inicial + Pressão Atmosférica) × (Temperatura Final + 273,15) ÷ (Temperatura Inicial + 273,15)) − Pressão Atmosférica.<br>
+                    <strong>Onde:</strong> P<sub>2,man</sub> = Pressão Calculada; P<sub>1,man</sub> = Pressão Inicial; P<sub>atm</sub> = Pressão Atmosférica; T<sub>1</sub> = Temperatura Inicial; T<sub>2</sub> = Temperatura Final.<br>
+                    <strong>Critério:</strong> Aprovado se Pressão Final ≥ Pressão Calculada.<br>
+                    Ao nível do mar, adota-se aproximadamente 1,013 bar de pressão atmosférica.
+                </div>
+            </div>
+
+        </div>
+        <!-- ===== FIM ABA 2 ===== -->
+
         <div class="footer">
-            <p>Cálculo Nitrogênio v2.0</p>
+            <p>Cálculo Nitrogênio v3.0</p>
         </div>
     </div>
 
@@ -825,6 +1066,153 @@
 
         // Cria o primeiro trecho
         addSegment(false);
+
+        // ================= MENU / ABAS =================
+        const TAB_HEADERS = {
+            'tab-nitrogenio': { title: 'Cálculo de Nitrogênio', subtitle: 'Volume em tubulações' },
+            'tab-estanqueidade': { title: 'Validação Teste de Estanqueidade', subtitle: 'Correção da pressão pela temperatura' }
+        };
+
+        function toggleMenu(forceClose) {
+            const menu = document.getElementById('menuList');
+            const toggle = document.getElementById('menuToggle');
+            const open = forceClose ? false : !menu.classList.contains('show');
+            menu.classList.toggle('show', open);
+            toggle.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(function(p) {
+                p.classList.toggle('active', p.id === tabId);
+            });
+            document.querySelectorAll('.menu-item').forEach(function(b) {
+                b.classList.toggle('active', b.dataset.tab === tabId);
+            });
+            document.getElementById('headerTitle').textContent = TAB_HEADERS[tabId].title;
+            document.getElementById('headerSubtitle').textContent = TAB_HEADERS[tabId].subtitle;
+            toggleMenu(true);
+
+            const firstInput = document.querySelector('#' + tabId + ' input');
+            if (firstInput) firstInput.focus();
+        }
+
+        // Fecha o menu ao clicar fora dele ou ao pressionar Esc
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#menuList') && !e.target.closest('#menuToggle')) {
+                toggleMenu(true);
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') toggleMenu(true);
+        });
+
+        // ========== CÁLCULO VALIDAÇÃO TESTE DE ESTANQUEIDADE ==========
+        // Formula: P2,man = ((P1,man + Patm) × (T2 + 273,15) / (T1 + 273,15)) − Patm
+        function calculateEstanqueidade() {
+            const errorEl = document.getElementById('errorMessageEst');
+            const section = document.getElementById('resultSectionEst');
+            const valueEl = document.getElementById('resultValueEst');
+            const statusEl = document.getElementById('statusEst');
+            const detailsEl = document.getElementById('resultDetailsEst');
+
+            errorEl.classList.remove('show');
+            errorEl.textContent = '';
+
+            const fields = [
+                { id: 'p1', name: 'Pressão Inicial (bar)' },
+                { id: 'pFinal', name: 'Pressão Final (bar)' },
+                { id: 'pAtm', name: 'Pressão Atmosférica (bar)' },
+                { id: 't1', name: 'Temperatura Inicial (ºC)' },
+                { id: 't2', name: 'Temperatura Final (ºC)' }
+            ];
+
+            const v = {};
+            for (const f of fields) {
+                const el = document.getElementById(f.id);
+                const raw = el.value.trim();
+                if (!raw) {
+                    return estError('Por favor, preencha o campo "' + f.name + '"', el);
+                }
+                const num = parseFloat(raw);
+                if (isNaN(num)) {
+                    return estError('Por favor, insira um valor numérico válido em "' + f.name + '"', el);
+                }
+                v[f.id] = num;
+            }
+
+            // Pressão Atmosférica = 0 é permitida (desconsidera a pressão atmosférica)
+            if (v.pAtm < 0) {
+                return estError('A Pressão Atmosférica não pode ser negativa (use 0 para desconsiderá-la)', document.getElementById('pAtm'));
+            }
+            if (v.t1 <= -273.15) {
+                return estError('Temperatura Inicial inválida (abaixo do zero absoluto)', document.getElementById('t1'));
+            }
+            if (v.t2 <= -273.15) {
+                return estError('Temperatura Final inválida (abaixo do zero absoluto)', document.getElementById('t2'));
+            }
+
+            const t1K = v.t1 + 273.15;
+            const t2K = v.t2 + 273.15;
+            const pCalc = ((v.p1 + v.pAtm) * (t2K / t1K)) - v.pAtm;
+
+            // Comparação com 3 casas decimais para evitar erros de arredondamento
+            const pCalcR = Math.round(pCalc * 1000) / 1000;
+            const pFinalR = Math.round(v.pFinal * 1000) / 1000;
+            // Aprovado quando Pressão Final >= Pressão Calculada
+            const approved = pFinalR >= pCalcR;
+
+            valueEl.textContent = pCalc.toFixed(3) + ' bar';
+            statusEl.textContent = approved ? 'Aprovado' : 'Reprovado';
+            statusEl.className = 'status-badge ' + (approved ? 'approved' : 'rejected');
+            section.classList.remove('approved', 'rejected');
+            section.classList.add(approved ? 'approved' : 'rejected');
+
+            detailsEl.innerHTML = `
+                <p><strong>Pressão Inicial:</strong> ${v.p1.toFixed(3)} bar</p>
+                <p><strong>Pressão Atmosférica:</strong> ${v.pAtm.toFixed(3)} bar</p>
+                <p><strong>Temperatura Inicial:</strong> ${v.t1.toFixed(2)} ºC (${t1K.toFixed(2)} K)</p>
+                <p><strong>Temperatura Final:</strong> ${v.t2.toFixed(2)} ºC (${t2K.toFixed(2)} K)</p>
+                <p><strong>Cálculo:</strong> ((${v.p1.toFixed(3)} + ${v.pAtm.toFixed(3)}) × ${t2K.toFixed(2)} ÷ ${t1K.toFixed(2)}) − ${v.pAtm.toFixed(3)} = ${pCalc.toFixed(3)} bar</p>
+                <p><strong>Pressão Final informada:</strong> ${v.pFinal.toFixed(3)} bar</p>
+                <p><strong>Comparação:</strong> Pressão Final ${v.pFinal.toFixed(3)} ${approved ? '≥' : '<'} Pressão Calculada ${pCalc.toFixed(3)} → ${approved ? 'Aprovado' : 'Reprovado'}</p>
+            `;
+
+            section.classList.add('show');
+            section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function estError(message, el) {
+            const errorEl = document.getElementById('errorMessageEst');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+            document.getElementById('resultSectionEst').classList.remove('show');
+            if (el) el.focus();
+            errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function clearEstanqueidade() {
+            ['p1', 'pFinal', 't1', 't2'].forEach(function(id) {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('pAtm').value = '';
+            document.getElementById('resultSectionEst').classList.remove('show');
+            document.getElementById('errorMessageEst').classList.remove('show');
+            document.getElementById('p1').focus();
+        }
+
+        // Enter avança para o próximo campo; no último, calcula
+        (function() {
+            const inputs = Array.from(document.querySelectorAll('#tab-estanqueidade .est-input'));
+            inputs.forEach(function(el, i) {
+                el.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        if (i < inputs.length - 1) inputs[i + 1].focus();
+                        else calculateEstanqueidade();
+                    }
+                });
+            });
+        })();
 
         // Registrar Service Worker para PWA (offline)
         if ('serviceWorker' in navigator) {
