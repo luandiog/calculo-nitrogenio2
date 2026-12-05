@@ -1947,7 +1947,11 @@
             // Diferença de pressão: ΔP = Pressão Final − Pressão Calculada
             const deltaP = Math.round((pFinalR - pCalcR) * 1000) / 1000;
             const deltaTxt = (deltaP > 0 ? '+' : deltaP < 0 ? '−' : '') + Math.abs(deltaP).toFixed(3) + ' bar';
-            const trendTxt = deltaP < 0 ? 'Queda de pressão' : deltaP > 0 ? 'Acréscimo de pressão' : 'Sem variação de pressão';
+            const trendTxt = deltaP < 0
+                ? 'Pressão final inferior à pressão mínima de aceitação calculada.'
+                : deltaP > 0
+                    ? 'Pressão final superior à pressão mínima de aceitação calculada.'
+                    : 'Pressão final igual à pressão mínima de aceitação calculada.';
             const trendIcon = deltaP < 0 ? '▼ ' : deltaP > 0 ? '▲ ' : '● ';
             document.getElementById('deltaValueEst').textContent = deltaTxt;
             document.getElementById('deltaTrendEst').textContent = trendIcon + trendTxt;
