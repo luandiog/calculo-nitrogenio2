@@ -965,6 +965,7 @@
         <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
         <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="M9 14l3 3 3-3"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></symbol>
+        <symbol id="i-norma" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></symbol>
         <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     </svg>
 
@@ -979,7 +980,7 @@
                 <li><button class="menu-item" type="button" data-tab="tab-estanqueidade" onclick="showTab('tab-estanqueidade')"><svg class="icon"><use href="#i-gauge"/></svg>Cálculo Validação Teste de Estanqueidade</button></li>
                 <li><button class="menu-item" type="button" data-tab="tab-tempo" onclick="showTab('tab-tempo')"><svg class="icon"><use href="#i-timer"/></svg>Cálculo Tempo de Teste</button></li>
             </ul>
-            <div class="header-icon" id="headerIcon"><span class="logo-badge">N₂</span></div>
+            <div class="header-icon" id="headerIcon"><svg class="icon"><use href="#i-norma"/></svg></div>
             <h1 id="headerTitle">Cálculos Normativos</h1>
             <p id="headerSubtitle"></p>
         </div>
@@ -1599,7 +1600,7 @@
 
         // ================= MENU / ABAS =================
         const TAB_HEADERS = {
-            'tab-inicio': { title: 'Cálculos Normativos', subtitle: '', icon: null },
+            'tab-inicio': { title: 'Cálculos Normativos', subtitle: '', icon: 'i-norma' },
             'tab-nitrogenio': { title: 'Cálculo de Nitrogênio', subtitle: 'Volume em tubulações', icon: 'i-cylinder' },
             'tab-estanqueidade': { title: 'Validação Teste de Estanqueidade', subtitle: 'Correção da pressão pela temperatura', icon: 'i-gauge' },
             'tab-tempo': { title: 'Cálculo Tempo de Teste', subtitle: 'Tempo mínimo do teste de estanqueidade', icon: 'i-timer' }
