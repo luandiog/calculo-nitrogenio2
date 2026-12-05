@@ -1054,6 +1054,7 @@
         <div class="info-box">
             <div class="info-icon">ℹ</div>
             <div class="info-text">
+                <strong>Tabela 5:</strong> volume mínimo de gás inerte por 100 m de tubulação, pela faixa do diâmetro de referência (PEAD: diâmetro interno com SDR 17,6; Aço: diâmetro externo). Diâmetro máximo: 315 mm.<br>
                 <strong>Conversão:</strong> A cada incremento de 20 bar de pressão no cilindro de nitrogênio de 10m³, obtém-se uma equivalência volumétrica de 1 m³.
             </div>
         </div>
@@ -1250,7 +1251,7 @@
         <!-- ===== FIM ABA 3 ===== -->
 
         <div class="footer">
-            <p>Cálculo Nitrogênio v5.0</p>
+            <p>Cálculos Normativos v5.0</p>
         </div>
     </div>
 
@@ -1263,35 +1264,44 @@
             return Math.ceil(value / 100) * 100;
         }
 
-        // Função para obter o multiplicador baseado no diâmetro
-        function getMultiplier(diameter) {
-            if (diameter <= 100) {
-                return 1.3;
-            } else if (diameter <= 150) {
-                return 3;
-            } else if (diameter <= 200) {
-                return 5;
-            } else if (diameter <= 250) {
-                return 8;
-            } else {
-                return 12;
+        // Tabela 5 – Volume mínimo de gás inerte por 100 m de tubulação
+        // Faixas com limite superior inclusivo, sem interpolação
+        const MAX_DIAMETER = 315; // mm
+        const PEAD_SDR = 17.6;    // SDR usado para o diâmetro interno do PEAD
+        const TABELA_5 = [
+            { max: 100, volume: 1.3, label: 'até 100 mm' },
+            { max: 150, volume: 3.0, label: 'acima de 100 até 150 mm' },
+            { max: 200, volume: 5.0, label: 'acima de 150 até 200 mm' },
+            { max: 250, volume: 8.0, label: 'acima de 200 até 250 mm' },
+            { max: 315, volume: 12.0, label: 'acima de 250 até 315 mm' }
+        ];
+
+        function getTableRow(refDiameter) {
+            for (let i = 0; i < TABELA_5.length; i++) {
+                if (refDiameter <= TABELA_5[i].max) return TABELA_5[i];
             }
+            return TABELA_5[TABELA_5.length - 1];
+        }
+
+        // Função para obter o multiplicador (m³/100 m) baseado no diâmetro de referência
+        function getMultiplier(refDiameter) {
+            return getTableRow(refDiameter).volume;
         }
 
         // Função para obter a faixa de diâmetro
-        function getDiameterRange(diameter) {
-            if (diameter <= 100) {
-                return "até 100 mm";
-            } else if (diameter <= 150) {
-                return "101 a 150 mm";
-            } else if (diameter <= 200) {
-                return "151 a 200 mm";
-            } else if (diameter <= 250) {
-                return "201 a 250 mm";
-            } else {
-                return "acima de 251 mm";
-            }
+        function getDiameterRange(refDiameter) {
+            return getTableRow(refDiameter).label;
         }
+
+        // Diâmetro de referência: PEAD → diâmetro interno (SDR 17,6); Aço → diâmetro externo
+        function getReferenceDiameter(material, outerDiameter) {
+            if (material === 'pead') {
+                return outerDiameter - 2 * (outerDiameter / PEAD_SDR);
+            }
+            return outerDiameter;
+        }
+
+        const MATERIAL_NAMES = { 'pead': 'PEAD', 'aco': 'Aço' };
 
         // Formata número para exibição (máx. 2 casas decimais)
         function fmt(value) {
@@ -1313,16 +1323,27 @@
                 </div>
 
                 <div class="input-group">
-                    <label class="input-label" for="diameter-${id}">Diâmetro da tubulação</label>
+                    <label class="input-label" for="material-${id}">Material</label>
+                    <div class="input-wrapper">
+                        <select id="material-${id}" class="input-material">
+                            <option value="">Selecione...</option>
+                            <option value="pead">PEAD</option>
+                            <option value="aco">Aço</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="diameter-${id}">Diâmetro externo (mm)</label>
                     <div class="input-wrapper">
                         <input 
                             type="number" 
                             id="diameter-${id}" 
                             class="input-diameter"
-                            placeholder="Ex: 150" 
-                            min="1"
-                            max="999"
-                            step="0.1"
+                            placeholder="Ex: 110" 
+                            min="0.1"
+                            max="315"
+                            step="any"
                             inputmode="decimal"
                         >
                         <div class="input-unit">milímetros</div>
@@ -1330,7 +1351,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label class="input-label" for="extension-${id}">Extensão da tubulação</label>
+                    <label class="input-label" for="extension-${id}">Extensão (m)</label>
                     <div class="input-wrapper">
                         <input 
                             type="number" 
@@ -1353,8 +1374,13 @@
             });
 
             // Enter no diâmetro → vai para a extensão
+            const materialEl = section.querySelector('.input-material');
             const diameterEl = section.querySelector('.input-diameter');
             const extensionEl = section.querySelector('.input-extension');
+
+            materialEl.addEventListener('change', function() {
+                if (materialEl.value) diameterEl.focus();
+            });
 
             diameterEl.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
@@ -1367,7 +1393,7 @@
                 if (e.key === 'Enter') {
                     const next = section.nextElementSibling;
                     if (next) {
-                        next.querySelector('.input-diameter').focus();
+                        next.querySelector('.input-material').focus();
                     } else {
                         calculateVolume();
                     }
@@ -1378,7 +1404,7 @@
             updateSegmentTitles();
 
             if (focus) {
-                diameterEl.focus();
+                materialEl.focus();
                 section.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
@@ -1404,25 +1430,34 @@
         }
 
         // Calcula o volume de um único trecho (mesmas regras da versão original)
-        function calculateSegment(diameter, extension) {
-            // Regra: diâmetro <= 63 mm E extensão <= 200 m → não precisa de nitrogênio
+        function calculateSegment(material, diameter, extension) {
+            // Regra: diâmetro externo <= 63 mm E extensão <= 200 m → não precisa de nitrogênio
             if (diameter <= 63 && extension <= 200) {
                 return { exempt: true, volume: 0 };
             }
 
+            const refDiameter = getReferenceDiameter(material, diameter);
             const roundedExtension = roundUpTo100(extension);
             const units = roundedExtension / 100;
-            const multiplier = getMultiplier(diameter);
+            const multiplier = getMultiplier(refDiameter);
             const volume = units * multiplier;
 
             return {
                 exempt: false,
+                refDiameter: refDiameter,
                 roundedExtension: roundedExtension,
                 units: units,
                 multiplier: multiplier,
                 volume: volume,
-                diameterRange: getDiameterRange(diameter)
+                diameterRange: getDiameterRange(refDiameter)
             };
+        }
+
+        // Texto do diâmetro de referência (Di para PEAD, DE para Aço)
+        function refDiameterText(r) {
+            return r.material === 'pead'
+                ? 'Di ' + r.refDiameter.toFixed(1) + ' mm (SDR 17,6)'
+                : 'DE ' + fmt(r.diameter) + ' mm';
         }
 
         // Função principal: calcula todos os trechos e soma o total
@@ -1443,8 +1478,15 @@
             for (let i = 0; i < segments.length; i++) {
                 const seg = segments[i];
                 const label = segments.length > 1 ? ` (Trecho ${i + 1})` : '';
+                const materialEl = seg.querySelector('.input-material');
+                const material = materialEl.value;
                 const diameterInput = seg.querySelector('.input-diameter').value.trim();
                 const extensionInput = seg.querySelector('.input-extension').value.trim();
+
+                // Material obrigatório
+                if (!material) {
+                    return failWith('Por favor, selecione o Material' + label, seg, materialEl);
+                }
 
                 // Validar inputs
                 if (!diameterInput || !extensionInput) {
@@ -1460,15 +1502,16 @@
                 }
 
                 // Validar limites
-                if (diameter > 999) {
-                    return failWith('Diâmetro deve ser menor que 1000 mm' + label, seg);
+                if (diameter > MAX_DIAMETER) {
+                    return failWith('Diâmetro máximo permitido: 315 mm' + label, seg, seg.querySelector('.input-diameter'));
                 }
 
                 if (extension > 9999) {
                     return failWith('Extensão deve ser menor que 10000 m' + label, seg);
                 }
 
-                const r = calculateSegment(diameter, extension);
+                const r = calculateSegment(material, diameter, extension);
+                r.material = material;
                 r.diameter = diameter;
                 r.extension = extension;
                 results.push(r);
@@ -1484,7 +1527,7 @@
                     {
                         heading: 'Dados de entrada',
                         rows: results.map(function(r, i) {
-                            return ['Trecho ' + (i + 1), fmt(r.diameter) + ' mm × ' + fmt(r.extension) + ' m'];
+                            return ['Trecho ' + (i + 1), MATERIAL_NAMES[r.material] + ' · DE ' + fmt(r.diameter) + ' mm × ' + fmt(r.extension) + ' m'];
                         })
                     },
                     {
@@ -1492,8 +1535,8 @@
                         rows: results.map(function(r, i) {
                             return r.exempt
                                 ? ['Trecho ' + (i + 1), 'Não é necessário nitrogênio (0.00 m³)']
-                                : ['Trecho ' + (i + 1) + ' (' + r.diameterRange + ')',
-                                   r.roundedExtension + ' m → ' + r.units + ' × ' + r.multiplier + ' = ' + r.volume.toFixed(2) + ' m³'];
+                                : ['Trecho ' + (i + 1) + ' (' + refDiameterText(r) + ' · faixa ' + r.diameterRange + ')',
+                                   r.roundedExtension + ' m → ' + r.units + ' × ' + r.multiplier.toFixed(1) + ' = ' + r.volume.toFixed(2) + ' m³'];
                         })
                     }
                 ],
@@ -1501,8 +1544,11 @@
                     heading: 'Resultado final',
                     rows: [['Volume Total de Nitrogênio Necessário', allExempt ? 'Não é necessário nitrogênio' : total.toFixed(2) + ' m³']]
                 },
-                note: 'Extensão arredondada para o múltiplo de 100 m superior; Volume = (Extensão arredondada ÷ 100) × fator do diâmetro. ' +
-                      'Trechos com diâmetro ≤ 63 mm e extensão ≤ 200 m não necessitam de nitrogênio. ' +
+                note: 'Tabela 5 – Volume mínimo de gás inerte por 100 m de tubulação (até 100 mm: 1,3; acima de 100 até 150: 3,0; ' +
+                      'acima de 150 até 200: 5,0; acima de 200 até 250: 8,0; acima de 250 até 315: 12,0 m³/100 m). ' +
+                      'Diâmetro de referência: PEAD = diâmetro interno (Di = DE − 2 × DE ÷ 17,6); Aço = diâmetro externo. ' +
+                      'Extensão arredondada para o múltiplo de 100 m superior; Volume = (Extensão arredondada ÷ 100) × valor da tabela. ' +
+                      'Trechos com diâmetro externo ≤ 63 mm e extensão ≤ 200 m não necessitam de nitrogênio. ' +
                       'Conversão: a cada incremento de 20 bar no cilindro de nitrogênio de 10 m³ obtém-se 1 m³.'
             });
 
@@ -1531,9 +1577,12 @@
                     <p><strong>Extensão original:</strong> ${r.extension.toFixed(2)} m</p>
                     <p><strong>Extensão arredondada:</strong> ${r.roundedExtension} m</p>
                     <p><strong>Unidades (÷100):</strong> ${r.units}</p>
-                    <p><strong>Diâmetro:</strong> ${r.diameter.toFixed(2)} mm (${r.diameterRange})</p>
-                    <p><strong>Fator multiplicador:</strong> ${r.multiplier}</p>
-                    <p><strong>Cálculo:</strong> ${r.units} × ${r.multiplier} = ${r.volume.toFixed(2)} m³</p>
+                    <p><strong>Material:</strong> ${MATERIAL_NAMES[r.material]}</p>
+                    <p><strong>Diâmetro externo:</strong> ${r.diameter.toFixed(2)} mm</p>
+                    <p><strong>Diâmetro de referência:</strong> ${refDiameterText(r)}</p>
+                    <p><strong>Faixa (Tabela 5):</strong> ${r.diameterRange}</p>
+                    <p><strong>Volume mínimo por 100 m:</strong> ${r.multiplier.toFixed(1)} m³</p>
+                    <p><strong>Cálculo:</strong> ${r.units} × ${r.multiplier.toFixed(1)} = ${r.volume.toFixed(2)} m³</p>
                 `;
             } else {
                 results.forEach(function(r, i) {
@@ -1541,7 +1590,7 @@
                         html += `
                             <div class="segment-detail">
                                 <div class="segment-detail-title">Trecho ${i + 1}</div>
-                                <p>${fmt(r.diameter)} mm × ${fmt(r.extension)} m</p>
+                                <p>${MATERIAL_NAMES[r.material]} · DE ${fmt(r.diameter)} mm × ${fmt(r.extension)} m</p>
                                 <p><strong>Não é necessário nitrogênio</strong> (≤ 63 mm e ≤ 200 m) = 0,00 m³</p>
                             </div>
                         `;
@@ -1549,9 +1598,10 @@
                         html += `
                             <div class="segment-detail">
                                 <div class="segment-detail-title">Trecho ${i + 1}</div>
-                                <p><strong>Diâmetro:</strong> ${fmt(r.diameter)} mm (${r.diameterRange})</p>
+                                <p><strong>Material:</strong> ${MATERIAL_NAMES[r.material]} · DE ${fmt(r.diameter)} mm</p>
+                                <p><strong>Referência:</strong> ${refDiameterText(r)} → faixa ${r.diameterRange}</p>
                                 <p><strong>Extensão:</strong> ${fmt(r.extension)} m → ${r.roundedExtension} m</p>
-                                <p><strong>Cálculo:</strong> ${r.units} × ${r.multiplier} = ${r.volume.toFixed(2)} m³</p>
+                                <p><strong>Cálculo:</strong> ${r.units} × ${r.multiplier.toFixed(1)} = ${r.volume.toFixed(2)} m³</p>
                             </div>
                         `;
                     }
@@ -1567,10 +1617,12 @@
         }
 
         // Exibe erro, esconde resultado e foca no trecho com problema
-        function failWith(message, segment) {
+        function failWith(message, segment, focusEl) {
             showError(message);
             document.getElementById('resultSection').classList.remove('show');
-            if (segment) {
+            if (focusEl) {
+                focusEl.focus();
+            } else if (segment) {
                 const empty = Array.from(segment.querySelectorAll('input')).find(function(el) {
                     return !el.value.trim();
                 });
@@ -1592,7 +1644,7 @@
             addSegment(false);
             document.getElementById('resultSection').classList.remove('show');
             document.getElementById('errorMessage').classList.remove('show');
-            document.querySelector('#segmentsList .input-diameter').focus();
+            document.querySelector('#segmentsList .input-material').focus();
         }
 
         // Cria o primeiro trecho
