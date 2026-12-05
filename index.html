@@ -182,6 +182,304 @@
             background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
         }
 
+        /* ===== Aba Cálculo Tempo de Teste ===== */
+        .input-wrapper select {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 15px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #11181c;
+            background: white;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .input-wrapper select:focus {
+            outline: none;
+            border-color: #0a7ea4;
+            box-shadow: 0 0 0 3px rgba(10, 126, 164, 0.1);
+        }
+
+        .input-wrapper input[readonly] {
+            background: #eef2f5;
+            color: #687076;
+            cursor: not-allowed;
+        }
+
+        .pipe-volume {
+            margin-top: 15px;
+            padding: 10px 12px;
+            background: #f0f9ff;
+            border-left: 4px solid #0a7ea4;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #11181c;
+        }
+
+        .pipe-volume strong {
+            color: #0a7ea4;
+        }
+
+        .calc-results {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .calc-results.show {
+            display: block;
+        }
+
+        .calc-results h2 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0a7ea4;
+            margin-bottom: 12px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            color: #11181c;
+        }
+
+        .calc-row:last-child {
+            border-bottom: none;
+        }
+
+        .calc-row span:last-child {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .time-boxes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .time-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .time-box-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .time-box-value {
+            font-size: 30px;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .criteria-badge {
+            display: inline-block;
+            background: white;
+            color: #0a7ea4;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        /* ===== Ícones (SVG) ===== */
+        .icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .header-icon {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 10px;
+            border-radius: 12px;
+            background: #0a7ea4;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-icon .icon {
+            width: 26px;
+            height: 26px;
+        }
+
+        .logo-badge {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== Capa (tela inicial) ===== */
+        .cover-intro {
+            text-align: center;
+            color: #687076;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .cover-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            background: #f5f5f5;
+            border: 1.5px solid transparent;
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 12px;
+            color: #11181c;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .cover-card:hover {
+            border-color: #0a7ea4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(10, 126, 164, 0.15);
+        }
+
+        .cover-card:active {
+            transform: translateY(0);
+        }
+
+        .cover-card-icon {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #0a7ea4;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cover-card-icon .icon {
+            width: 26px;
+            height: 26px;
+        }
+
+        .cover-card-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cover-card-title {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0a7ea4;
+            margin-bottom: 3px;
+        }
+
+        .cover-card-desc {
+            display: block;
+            font-size: 13px;
+            font-weight: 400;
+            color: #687076;
+            line-height: 1.4;
+        }
+
+        .cover-card-arrow {
+            color: #0a7ea4;
+        }
+
+        /* ===== Ações do resultado (Copiar / PDF) ===== */
+        .result-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 10px;
+            font-size: 14px;
+            color: white;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-action:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-action:active {
+            transform: translateY(0);
+        }
+
+        .btn-action:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* ===== Diferença de pressão (ΔP) ===== */
+        .delta-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .delta-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .delta-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .delta-trend {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
         .result-section.rejected {
             background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
         }
@@ -612,6 +910,40 @@
                 background: rgba(10, 126, 164, 0.2);
             }
 
+            .input-wrapper select {
+                background: #333;
+                color: #ecedee;
+                border-color: #444;
+            }
+
+            .input-wrapper input[readonly] {
+                background: #262626;
+                color: #9ba1a6;
+            }
+
+            .pipe-volume {
+                background: rgba(10, 126, 164, 0.15);
+                color: #ecedee;
+            }
+
+            .calc-results {
+                background: #2a2a2a;
+            }
+
+            .cover-card {
+                background: #2a2a2a;
+                color: #ecedee;
+            }
+
+            .cover-card-desc {
+                color: #9ba1a6;
+            }
+
+            .calc-row {
+                color: #ecedee;
+                border-bottom-color: #444;
+            }
+
             .menu-item.active {
                 background: #0a7ea4;
                 color: white;
@@ -624,21 +956,76 @@
     </style>
 </head>
 <body>
+    <!-- Biblioteca de ícones (SVG) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+        <symbol id="i-cylinder" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M10 7V4h4v3"/><path d="M8.5 4h7"/><path d="M10 12h4"/></symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.3"/><path d="M4 21h16"/></symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 14v-4"/><path d="M10 3h4"/><path d="M12 3v4"/><path d="M18 8l1.5-1.5"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+        <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="M9 14l3 3 3-3"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    </svg>
+
     <div class="container">
         <div class="header">
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMenu()">
                 <span></span><span></span><span></span>
             </button>
             <ul class="menu-list" id="menuList">
-                <li><button class="menu-item active" type="button" data-tab="tab-nitrogenio" onclick="showTab('tab-nitrogenio')">Cálculo Nitrogênio</button></li>
-                <li><button class="menu-item" type="button" data-tab="tab-estanqueidade" onclick="showTab('tab-estanqueidade')">Calculo Validação Teste de Estanqueidade</button></li>
+                <li><button class="menu-item active" type="button" data-tab="tab-inicio" onclick="showTab('tab-inicio')"><svg class="icon"><use href="#i-home"/></svg>Início</button></li>
+                <li><button class="menu-item" type="button" data-tab="tab-nitrogenio" onclick="showTab('tab-nitrogenio')"><svg class="icon"><use href="#i-cylinder"/></svg>Cálculo Nitrogênio</button></li>
+                <li><button class="menu-item" type="button" data-tab="tab-estanqueidade" onclick="showTab('tab-estanqueidade')"><svg class="icon"><use href="#i-gauge"/></svg>Cálculo Validação Teste de Estanqueidade</button></li>
+                <li><button class="menu-item" type="button" data-tab="tab-tempo" onclick="showTab('tab-tempo')"><svg class="icon"><use href="#i-timer"/></svg>Cálculo Tempo de Teste</button></li>
             </ul>
-            <h1 id="headerTitle">Cálculo de Nitrogênio</h1>
-            <p id="headerSubtitle">Volume em tubulações</p>
+            <div class="header-icon" id="headerIcon"><span class="logo-badge">N₂</span></div>
+            <h1 id="headerTitle">Cálculos Normativos</h1>
+            <p id="headerSubtitle">Cálculos para teste de estanqueidade</p>
         </div>
 
+        <!-- ===== CAPA (TELA INICIAL) ===== -->
+        <div class="tab-panel active" id="tab-inicio">
+            <p class="cover-intro">Selecione o cálculo que deseja realizar:</p>
+
+            <button class="cover-card" type="button" onclick="showTab('tab-nitrogenio')">
+                <span class="cover-card-icon"><svg class="icon"><use href="#i-cylinder"/></svg></span>
+                <span class="cover-card-text">
+                    <span class="cover-card-title">Cálculo Nitrogênio</span>
+                    <span class="cover-card-desc">Volume de nitrogênio necessário por trecho de tubulação</span>
+                </span>
+                <svg class="icon cover-card-arrow"><use href="#i-chevron"/></svg>
+            </button>
+
+            <button class="cover-card" type="button" onclick="showTab('tab-estanqueidade')">
+                <span class="cover-card-icon"><svg class="icon"><use href="#i-gauge"/></svg></span>
+                <span class="cover-card-text">
+                    <span class="cover-card-title">Cálculo Validação Teste de Estanqueidade</span>
+                    <span class="cover-card-desc">Pressão corrigida pela temperatura, ΔP e resultado Aprovado / Reprovado</span>
+                </span>
+                <svg class="icon cover-card-arrow"><use href="#i-chevron"/></svg>
+            </button>
+
+            <button class="cover-card" type="button" onclick="showTab('tab-tempo')">
+                <span class="cover-card-icon"><svg class="icon"><use href="#i-timer"/></svg></span>
+                <span class="cover-card-text">
+                    <span class="cover-card-title">Cálculo Tempo de Teste</span>
+                    <span class="cover-card-desc">Tempo mínimo e tempo de teste adotado conforme normativo</span>
+                </span>
+                <svg class="icon cover-card-arrow"><use href="#i-chevron"/></svg>
+            </button>
+
+            <div class="info-box" style="margin-top: 8px;">
+                <div class="info-icon">ℹ</div>
+                <div class="info-text">
+                    Após cada cálculo, é possível <strong>copiar o resultado</strong> (para WhatsApp ou sistemas) ou <strong>gerar um relatório em PDF</strong>.
+                </div>
+            </div>
+        </div>
+        <!-- ===== FIM CAPA ===== -->
+
         <!-- ===== ABA 1: CÁLCULO NITROGÊNIO ===== -->
-        <div class="tab-panel active" id="tab-nitrogenio">
+        <div class="tab-panel" id="tab-nitrogenio">
 
         <div class="error-message" id="errorMessage"></div>
 
@@ -657,6 +1044,10 @@
             <div class="result-value" id="resultValue">0 m³</div>
             <div class="result-unit" id="resultUnit">metros cúbicos</div>
             <div class="result-details" id="resultDetails"></div>
+            <div class="result-actions">
+                <button class="btn-action" type="button" onclick="copyResult('tab-nitrogenio', this)"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar resultado</span></button>
+                <button class="btn-action" type="button" onclick="downloadPDF('tab-nitrogenio', this)"><svg class="icon"><use href="#i-pdf"/></svg><span>Gerar PDF</span></button>
+            </div>
         </div>
 
         <div class="info-box">
@@ -729,7 +1120,16 @@
                 <div class="result-label">Pressão Calculada (bar)</div>
                 <div class="result-value" id="resultValueEst">0 bar</div>
                 <div class="status-badge" id="statusEst">—</div>
+                <div class="delta-box">
+                    <div class="delta-label">Diferença de Pressão (ΔP = Pressão Final − Pressão Calculada)</div>
+                    <div class="delta-value" id="deltaValueEst">—</div>
+                    <div class="delta-trend" id="deltaTrendEst">—</div>
+                </div>
                 <div class="result-details" id="resultDetailsEst"></div>
+                <div class="result-actions">
+                    <button class="btn-action" type="button" onclick="copyResult('tab-estanqueidade', this)"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar resultado</span></button>
+                    <button class="btn-action" type="button" onclick="downloadPDF('tab-estanqueidade', this)"><svg class="icon"><use href="#i-pdf"/></svg><span>Gerar PDF</span></button>
+                </div>
             </div>
 
             <div class="info-box">
@@ -747,8 +1147,109 @@
         </div>
         <!-- ===== FIM ABA 2 ===== -->
 
+        <!-- ===== ABA 3: CÁLCULO TEMPO DE TESTE ===== -->
+        <div class="tab-panel" id="tab-tempo">
+
+            <div class="error-message" id="errorMessageTempo"></div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Tipo de Instalação</h2>
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="installType">Tipo de instalação</label>
+                    <div class="input-wrapper">
+                        <select id="installType" class="tempo-input">
+                            <option value="">Selecione...</option>
+                            <option value="rede">Rede</option>
+                            <option value="rede-ramal">Rede + Ramal</option>
+                            <option value="ramal">Ramal</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de tubulações (gerada dinamicamente) -->
+            <div id="pipesList"></div>
+
+            <button class="btn-add" type="button" onclick="addPipe(true)">+ Adicionar tubulação</button>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Instrumento de Medição</h2>
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="instClass">Classe de exatidão (%)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="instClass" class="tempo-input" placeholder="Ex: 1" step="0.01" inputmode="decimal">
+                        <div class="input-unit">%</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="instScale">Fundo de escala (bar)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="instScale" class="tempo-input" placeholder="Ex: 10" step="0.01" inputmode="decimal">
+                        <div class="input-unit">bar</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="qtMax">qt máx (vazão máxima de vazamento admitida)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="qtMax" value="0,025" readonly tabindex="-1">
+                        <div class="input-unit">Nm³/h</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-clear" type="button" onclick="clearTempo()">Limpar</button>
+                <button class="btn-calculate" type="button" onclick="calculateTempo(true)">Calcular</button>
+            </div>
+
+            <div class="calc-results" id="calcResultsTempo">
+                <h2>Resultados do Cálculo</h2>
+                <div class="calc-row"><span>Volume Geométrico da Tubulação</span><span id="resVg">—</span></div>
+                <div class="calc-row"><span>Resolução do Instrumento (bar)</span><span id="resXi">—</span></div>
+                <div class="calc-row"><span>Tempo Mínimo (h)</span><span id="resTminH">—</span></div>
+                <div class="calc-row"><span>Tempo Mínimo (min)</span><span id="resTminMin">—</span></div>
+            </div>
+
+            <div class="result-section" id="resultSectionTempo">
+                <div class="result-label">Tempo de Teste Adotado (conforme normativo)</div>
+                <div class="time-boxes">
+                    <div class="time-box">
+                        <div class="time-box-label">Tempo de Teste Adotado (h)</div>
+                        <div class="time-box-value" id="resAdoptH">—</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-box-label">Tempo de Teste Adotado (min)</div>
+                        <div class="time-box-value" id="resAdoptMin">—</div>
+                    </div>
+                </div>
+                <div class="criteria-badge" id="resCriteria">—</div>
+                <div class="result-details" id="resultDetailsTempo" style="margin-top: 15px;"></div>
+                <div class="result-actions">
+                    <button class="btn-action" type="button" onclick="copyResult('tab-tempo', this)"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar resultado</span></button>
+                    <button class="btn-action" type="button" onclick="downloadPDF('tab-tempo', this)"><svg class="icon"><use href="#i-pdf"/></svg><span>Gerar PDF</span></button>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">ℹ</div>
+                <div class="info-text">
+                    <strong>Fórmula original:</strong><br>
+                    <span class="formula">T<sub>min</sub> = V<sub>g</sub> × ξ / q<sub>t,máx</sub></span><br>
+                    <strong>Onde:</strong> T<sub>min</sub> = Tempo Mínimo (h); V<sub>g</sub> = Volume Geométrico da Tubulação (m³); ξ = Resolução do Instrumento (bar) = Classe (%) × Fundo de escala (bar) ÷ 100; q<sub>t,máx</sub> = 0,025 Nm³/h.<br>
+                    <strong>Volume por tubulação:</strong> e = D ÷ SDR; Di = D − 2e; A = π × (Di/1000)² ÷ 4; V = A × Extensão.<br>
+                    <strong>Mínimo normativo:</strong> Rede ou Rede + Ramal = 6 h; Ramal = 1 h. Adota-se o maior valor entre o Tempo Mínimo calculado e o mínimo normativo.
+                </div>
+            </div>
+
+        </div>
+        <!-- ===== FIM ABA 3 ===== -->
+
         <div class="footer">
-            <p>Cálculo Nitrogênio v3.0</p>
+            <p>Cálculo Nitrogênio v5.0</p>
         </div>
     </div>
 
@@ -975,6 +1476,35 @@
             const total = results.reduce(function(sum, r) { return sum + r.volume; }, 0);
             const allExempt = results.every(function(r) { return r.exempt; });
 
+            // Dados para "Copiar resultado" e relatório PDF
+            setReport('tab-nitrogenio', {
+                title: 'Cálculo de Nitrogênio',
+                sections: [
+                    {
+                        heading: 'Dados de entrada',
+                        rows: results.map(function(r, i) {
+                            return ['Trecho ' + (i + 1), fmt(r.diameter) + ' mm × ' + fmt(r.extension) + ' m'];
+                        })
+                    },
+                    {
+                        heading: 'Cálculo por trecho',
+                        rows: results.map(function(r, i) {
+                            return r.exempt
+                                ? ['Trecho ' + (i + 1), 'Não é necessário nitrogênio (0.00 m³)']
+                                : ['Trecho ' + (i + 1) + ' (' + r.diameterRange + ')',
+                                   r.roundedExtension + ' m → ' + r.units + ' × ' + r.multiplier + ' = ' + r.volume.toFixed(2) + ' m³'];
+                        })
+                    }
+                ],
+                highlight: {
+                    heading: 'Resultado final',
+                    rows: [['Volume Total de Nitrogênio Necessário', allExempt ? 'Não é necessário nitrogênio' : total.toFixed(2) + ' m³']]
+                },
+                note: 'Extensão arredondada para o múltiplo de 100 m superior; Volume = (Extensão arredondada ÷ 100) × fator do diâmetro. ' +
+                      'Trechos com diâmetro ≤ 63 mm e extensão ≤ 200 m não necessitam de nitrogênio. ' +
+                      'Conversão: a cada incremento de 20 bar no cilindro de nitrogênio de 10 m³ obtém-se 1 m³.'
+            });
+
             // Nenhum trecho precisa de nitrogênio
             if (allExempt) {
                 resultValue.textContent = 'Não é necessário nitrogênio';
@@ -1069,8 +1599,10 @@
 
         // ================= MENU / ABAS =================
         const TAB_HEADERS = {
-            'tab-nitrogenio': { title: 'Cálculo de Nitrogênio', subtitle: 'Volume em tubulações' },
-            'tab-estanqueidade': { title: 'Validação Teste de Estanqueidade', subtitle: 'Correção da pressão pela temperatura' }
+            'tab-inicio': { title: 'Cálculos Normativos', subtitle: 'Cálculos para teste de estanqueidade', icon: null },
+            'tab-nitrogenio': { title: 'Cálculo de Nitrogênio', subtitle: 'Volume em tubulações', icon: 'i-cylinder' },
+            'tab-estanqueidade': { title: 'Validação Teste de Estanqueidade', subtitle: 'Correção da pressão pela temperatura', icon: 'i-gauge' },
+            'tab-tempo': { title: 'Cálculo Tempo de Teste', subtitle: 'Tempo mínimo do teste de estanqueidade', icon: 'i-timer' }
         };
 
         function toggleMenu(forceClose) {
@@ -1091,10 +1623,259 @@
             });
             document.getElementById('headerTitle').textContent = TAB_HEADERS[tabId].title;
             document.getElementById('headerSubtitle').textContent = TAB_HEADERS[tabId].subtitle;
+            const icon = TAB_HEADERS[tabId].icon;
+            document.getElementById('headerIcon').innerHTML = icon
+                ? '<svg class="icon"><use href="#' + icon + '"/></svg>'
+                : '<span class="logo-badge">N₂</span>';
             toggleMenu(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             const firstInput = document.querySelector('#' + tabId + ' input');
-            if (firstInput) firstInput.focus();
+            if (firstInput) firstInput.focus({ preventScroll: true });
+        }
+
+        // ============ COPIAR RESULTADO / RELATÓRIO PDF ============
+        const REPORTS = {};
+        const REPORT_FILE_NAMES = {
+            'tab-nitrogenio': 'calculo-nitrogenio',
+            'tab-estanqueidade': 'validacao-teste-estanqueidade',
+            'tab-tempo': 'calculo-tempo-de-teste'
+        };
+
+        function setReport(tabId, data) {
+            data.date = new Date();
+            REPORTS[tabId] = data;
+        }
+
+        function formatDateTime(d) {
+            const p = function(n) { return String(n).padStart(2, '0'); };
+            return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+        }
+
+        // Texto formatado para WhatsApp (*negrito*) e sistemas
+        function buildReportText(r) {
+            const lines = ['*' + r.title + '*', 'Data: ' + formatDateTime(r.date), ''];
+            r.sections.forEach(function(s) {
+                lines.push('*' + s.heading + '*');
+                s.rows.forEach(function(row) { lines.push('• ' + row[0] + ': ' + row[1]); });
+                lines.push('');
+            });
+            lines.push('*' + r.highlight.heading.toUpperCase() + '*');
+            r.highlight.rows.forEach(function(row) { lines.push('• ' + row[0] + ': *' + row[1] + '*'); });
+            lines.push('', '_Cálculo Nitrogênio v5.0_');
+            return lines.join('\n');
+        }
+
+        // Mostra uma confirmação temporária no botão
+        function flashButton(btn, text, iconId) {
+            const span = btn.querySelector('span');
+            const use = btn.querySelector('use');
+            const oldText = span.textContent;
+            const oldIcon = use.getAttribute('href');
+            span.textContent = text;
+            use.setAttribute('href', '#' + iconId);
+            setTimeout(function() {
+                span.textContent = oldText;
+                use.setAttribute('href', oldIcon);
+            }, 2000);
+        }
+
+        function copyResult(tabId, btn) {
+            const r = REPORTS[tabId];
+            if (!r) return;
+            const text = buildReportText(r);
+
+            const fallbackCopy = function() {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                document.body.removeChild(ta);
+                flashButton(btn, ok ? 'Copiado!' : 'Não foi possível copiar', ok ? 'i-check' : 'i-copy');
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(function() { flashButton(btn, 'Copiado!', 'i-check'); })
+                    .catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        // Carrega a biblioteca de PDF somente quando necessário
+        let jsPDFPromise = null;
+        function loadJsPDF() {
+            if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+            if (!jsPDFPromise) {
+                jsPDFPromise = new Promise(function(resolve, reject) {
+                    const s = document.createElement('script');
+                    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                    s.onload = function() { resolve(window.jspdf.jsPDF); };
+                    s.onerror = function() { jsPDFPromise = null; reject(new Error('load')); };
+                    document.head.appendChild(s);
+                });
+            }
+            return jsPDFPromise;
+        }
+
+        // As fontes padrão do PDF não possuem alguns símbolos: substitui por equivalentes
+        function pdfText(t) {
+            return String(t)
+                .replace(/≥/g, '>=').replace(/≤/g, '<=')
+                .replace(/ΔP/g, 'Delta P').replace(/Δ/g, 'Delta ')
+                .replace(/ξ/g, 'xi').replace(/π/g, 'pi')
+                .replace(/₂/g, '2').replace(/−/g, '-').replace(/→/g, '->')
+                .replace(/³/g, '3').replace(/²/g, '^2')
+                .replace(/[▼▲●]/g, '');
+        }
+
+        function downloadPDF(tabId, btn) {
+            const r = REPORTS[tabId];
+            if (!r) return;
+            const span = btn.querySelector('span');
+            const oldText = span.textContent;
+            btn.disabled = true;
+            span.textContent = 'Gerando PDF...';
+
+            loadJsPDF().then(function(jsPDF) {
+                buildPDF(jsPDF, tabId, r);
+                btn.disabled = false;
+                span.textContent = oldText;
+                flashButton(btn, 'PDF gerado!', 'i-check');
+            }).catch(function() {
+                btn.disabled = false;
+                span.textContent = oldText;
+                flashButton(btn, 'Sem conexão para gerar PDF', 'i-pdf');
+            });
+        }
+
+        function buildPDF(jsPDF, tabId, r) {
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+            const W = 210, M = 18, CW = W - 2 * M, BOTTOM = 280;
+            const BLUE = [10, 126, 164];
+            const statusColor = r.status === 'approved' ? [21, 128, 61] : r.status === 'rejected' ? [185, 28, 28] : BLUE;
+            let y;
+
+            // Cabeçalho
+            doc.setFillColor(BLUE[0], BLUE[1], BLUE[2]);
+            doc.rect(0, 0, W, 34, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.text('Cálculo Nitrogênio - Relatório', M, 13);
+            doc.text('Emitido em ' + formatDateTime(r.date), W - M, 13, { align: 'right' });
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(17);
+            doc.text(pdfText(r.title), M, 25);
+            y = 46;
+
+            const ensure = function(h) {
+                if (y + h > BOTTOM) { doc.addPage(); y = 20; }
+            };
+
+            const drawRows = function(rows, colorText) {
+                rows.forEach(function(row) {
+                    doc.setFontSize(10);
+                    doc.setFont('helvetica', 'normal');
+                    const labelLines = doc.splitTextToSize(pdfText(row[0]), CW * 0.48);
+                    doc.setFont('helvetica', 'bold');
+                    const valueLines = doc.splitTextToSize(pdfText(row[1]), CW * 0.5);
+                    const h = Math.max(labelLines.length, valueLines.length) * 5 + 3;
+                    ensure(h);
+                    doc.setTextColor(colorText[0], colorText[1], colorText[2]);
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(labelLines, M, y);
+                    doc.setFont('helvetica', 'bold');
+                    doc.text(valueLines, W - M, y, { align: 'right' });
+                    y += h;
+                });
+            };
+
+            // Seções
+            r.sections.forEach(function(s) {
+                ensure(16);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
+                doc.text(pdfText(s.heading.toUpperCase()), M, y);
+                y += 2;
+                doc.setDrawColor(BLUE[0], BLUE[1], BLUE[2]);
+                doc.setLineWidth(0.4);
+                doc.line(M, y, W - M, y);
+                y += 6;
+                drawRows(s.rows, [17, 24, 28]);
+                y += 4;
+            });
+
+            // Bloco de resultado final (destacado)
+            doc.setFontSize(10);
+            let boxH = 14;
+            r.highlight.rows.forEach(function(row) {
+                const lines = Math.max(
+                    doc.splitTextToSize(pdfText(row[0]), CW * 0.48 - 6).length,
+                    doc.splitTextToSize(pdfText(row[1]), CW * 0.5 - 6).length
+                );
+                boxH += lines * 5 + 3;
+            });
+            ensure(boxH + 4);
+            doc.setFillColor(statusColor[0], statusColor[1], statusColor[2]);
+            doc.roundedRect(M, y, CW, boxH, 3, 3, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text(pdfText(r.highlight.heading.toUpperCase()), M + 6, y + 8);
+            let hy = y + 15;
+            r.highlight.rows.forEach(function(row) {
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'normal');
+                const l = doc.splitTextToSize(pdfText(row[0]), CW * 0.48 - 6);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                const v = doc.splitTextToSize(pdfText(row[1]), CW * 0.5 - 6);
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'normal');
+                doc.text(l, M + 6, hy);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.text(v, W - M - 6, hy, { align: 'right' });
+                hy += Math.max(l.length, v.length) * 5 + 3;
+            });
+            y += boxH + 10;
+
+            // Fórmula / observações
+            if (r.note) {
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9);
+                const noteLines = doc.splitTextToSize(pdfText('Fórmula / critérios: ' + r.note), CW);
+                ensure(noteLines.length * 4.5 + 4);
+                doc.setTextColor(104, 112, 118);
+                doc.text(noteLines, M, y);
+            }
+
+            // Rodapé em todas as páginas
+            const pages = doc.getNumberOfPages();
+            for (let i = 1; i <= pages; i++) {
+                doc.setPage(i);
+                doc.setDrawColor(229, 231, 235);
+                doc.setLineWidth(0.3);
+                doc.line(M, 287, W - M, 287);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(155, 161, 166);
+                doc.text('Relatório gerado pelo app Cálculo Nitrogênio v5.0', M, 291);
+                doc.text('Página ' + i + ' de ' + pages, W - M, 291, { align: 'right' });
+            }
+
+            const d = r.date;
+            const p = function(n) { return String(n).padStart(2, '0'); };
+            const stamp = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '_' + p(d.getHours()) + 'h' + p(d.getMinutes());
+            doc.save('relatorio-' + REPORT_FILE_NAMES[tabId] + '_' + stamp + '.pdf');
         }
 
         // Fecha o menu ao clicar fora dele ou ao pressionar Esc
@@ -1162,6 +1943,47 @@
             // Aprovado quando Pressão Final >= Pressão Calculada
             const approved = pFinalR >= pCalcR;
 
+            // Diferença de pressão: ΔP = Pressão Final − Pressão Calculada
+            const deltaP = Math.round((pFinalR - pCalcR) * 1000) / 1000;
+            const deltaTxt = (deltaP > 0 ? '+' : deltaP < 0 ? '−' : '') + Math.abs(deltaP).toFixed(3) + ' bar';
+            const trendTxt = deltaP < 0 ? 'Queda de pressão' : deltaP > 0 ? 'Acréscimo de pressão' : 'Sem variação de pressão';
+            const trendIcon = deltaP < 0 ? '▼ ' : deltaP > 0 ? '▲ ' : '● ';
+            document.getElementById('deltaValueEst').textContent = deltaTxt;
+            document.getElementById('deltaTrendEst').textContent = trendIcon + trendTxt;
+
+            // Dados para "Copiar resultado" e relatório PDF
+            setReport('tab-estanqueidade', {
+                title: 'Validação Teste de Estanqueidade',
+                status: approved ? 'approved' : 'rejected',
+                sections: [
+                    {
+                        heading: 'Dados de entrada',
+                        rows: [
+                            ['Pressão Inicial (bar)', v.p1.toFixed(3) + ' bar'],
+                            ['Pressão Final (bar)', v.pFinal.toFixed(3) + ' bar'],
+                            ['Pressão Atmosférica (bar)', v.pAtm.toFixed(3) + ' bar'],
+                            ['Temperatura Inicial (ºC)', v.t1.toFixed(2) + ' ºC'],
+                            ['Temperatura Final (ºC)', v.t2.toFixed(2) + ' ºC']
+                        ]
+                    },
+                    {
+                        heading: 'Resultados',
+                        rows: [
+                            ['Pressão Calculada (bar)', pCalc.toFixed(3) + ' bar'],
+                            ['Diferença de Pressão (ΔP)', deltaTxt],
+                            ['Variação', trendTxt],
+                            ['Critério', 'Pressão Final ≥ Pressão Calculada']
+                        ]
+                    }
+                ],
+                highlight: {
+                    heading: 'Resultado final',
+                    rows: [['Resultado do teste', approved ? 'APROVADO' : 'REPROVADO']]
+                },
+                note: 'P2,man = ((P1,man + Patm) × (T2 + 273,15) ÷ (T1 + 273,15)) − Patm. ' +
+                      'ΔP = Pressão Final − Pressão Calculada. Aprovado se Pressão Final ≥ Pressão Calculada.'
+            });
+
             valueEl.textContent = pCalc.toFixed(3) + ' bar';
             statusEl.textContent = approved ? 'Aprovado' : 'Reprovado';
             statusEl.className = 'status-badge ' + (approved ? 'approved' : 'rejected');
@@ -1214,6 +2036,308 @@
             });
         })();
 
+        // ================= CÁLCULO TEMPO DE TESTE =================
+        // Fórmula: Tmin = Vg × ξ / qt_máx
+        const QT_MAX = 0.025; // Nm³/h (fixo)
+        const NORMATIVE_MIN_H = { 'rede': 6, 'rede-ramal': 6, 'ramal': 1 };
+        let pipeCounter = 0;
+
+        // Formata número no padrão brasileiro (vírgula decimal)
+        function fmtBR(value, decimals) {
+            return value.toLocaleString('pt-BR', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        // Arredonda minutos para cima (tolerância evita 60,0000001 → 61)
+        function ceilMinutes(hours) {
+            return Math.ceil(hours * 60 - 1e-9);
+        }
+
+        // Calcula o volume de uma tubulação
+        function calculatePipeVolume(extension, diameter, sdr) {
+            const e = diameter / sdr;                          // espessura (mm)
+            const di = diameter - 2 * e;                       // diâmetro interno (mm)
+            const area = Math.PI * Math.pow(di / 1000, 2) / 4; // área interna (m²)
+            const volume = area * extension;                   // volume (m³)
+            return { e: e, di: di, area: area, volume: volume };
+        }
+
+        // Adiciona uma nova tubulação
+        function addPipe(focus) {
+            pipeCounter++;
+            const id = pipeCounter;
+
+            const section = document.createElement('div');
+            section.className = 'form-section pipe';
+            section.innerHTML = `
+                <div class="section-header">
+                    <h2 class="pipe-title">Tubulação</h2>
+                    <button class="btn-remove" type="button" title="Remover tubulação">✕ Remover</button>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="pipeExt-${id}">Extensão (m)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="pipeExt-${id}" class="pipe-ext tempo-input" placeholder="Ex: 100" step="0.1" inputmode="decimal">
+                        <div class="input-unit">metros</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="pipeDiam-${id}">Diâmetro externo (mm)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="pipeDiam-${id}" class="pipe-diam tempo-input" placeholder="Ex: 63" step="0.1" inputmode="decimal">
+                        <div class="input-unit">milímetros</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="pipeSdr-${id}">SDR</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="pipeSdr-${id}" class="pipe-sdr tempo-input" placeholder="Ex: 11" step="0.1" inputmode="decimal">
+                        <div class="input-unit">SDR</div>
+                    </div>
+                </div>
+
+                <div class="pipe-volume">Volume da tubulação: <strong class="pipe-volume-value">—</strong></div>
+            `;
+
+            section.querySelector('.btn-remove').addEventListener('click', function() {
+                removePipe(section);
+            });
+
+            section.querySelectorAll('input').forEach(function(el) {
+                el.addEventListener('input', function() { calculateTempo(false); });
+            });
+
+            document.getElementById('pipesList').appendChild(section);
+            updatePipeTitles();
+            setupTempoEnterNavigation();
+            calculateTempo(false);
+
+            if (focus) {
+                section.querySelector('.pipe-ext').focus();
+                section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Remove uma tubulação (mantém pelo menos uma)
+        function removePipe(section) {
+            const list = document.getElementById('pipesList');
+            if (list.children.length <= 1) return;
+            section.remove();
+            updatePipeTitles();
+            setupTempoEnterNavigation();
+            calculateTempo(false);
+        }
+
+        // Renumera títulos e mostra/oculta botões de remover
+        function updatePipeTitles() {
+            const pipes = document.querySelectorAll('#pipesList .pipe');
+            const onlyOne = pipes.length === 1;
+            pipes.forEach(function(p, index) {
+                p.querySelector('.pipe-title').textContent = 'Tubulação ' + (index + 1);
+                p.querySelector('.btn-remove').style.display = onlyOne ? 'none' : '';
+            });
+        }
+
+        // Cálculo principal. showErrors = true quando acionado pelo botão "Calcular";
+        // no cálculo automático (ao digitar), os resultados só aparecem quando tudo estiver válido.
+        function calculateTempo(showErrors) {
+            const errorEl = document.getElementById('errorMessageTempo');
+            const calcBox = document.getElementById('calcResultsTempo');
+            const finalBox = document.getElementById('resultSectionTempo');
+
+            errorEl.classList.remove('show');
+            errorEl.textContent = '';
+
+            function fail(message, el) {
+                calcBox.classList.remove('show');
+                finalBox.classList.remove('show');
+                if (showErrors) {
+                    errorEl.textContent = message;
+                    errorEl.classList.add('show');
+                    if (el) el.focus();
+                    errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            function readPositive(el, name, label) {
+                const raw = el.value.trim();
+                if (!raw) return { error: 'Por favor, preencha o campo "' + name + '"' + label };
+                const num = parseFloat(raw);
+                if (isNaN(num)) return { error: 'Por favor, insira um valor numérico válido em "' + name + '"' + label };
+                if (num <= 0) return { error: 'O campo "' + name + '"' + label + ' deve ser maior que zero' };
+                return { value: num };
+            }
+
+            // Volume de cada tubulação (exibido por linha mesmo antes do cálculo completo)
+            const pipes = document.querySelectorAll('#pipesList .pipe');
+            let vg = 0;
+            let firstError = null;
+            const pipeResults = [];
+
+            pipes.forEach(function(p, i) {
+                const label = ' (Tubulação ' + (i + 1) + ')';
+                const extEl = p.querySelector('.pipe-ext');
+                const diamEl = p.querySelector('.pipe-diam');
+                const sdrEl = p.querySelector('.pipe-sdr');
+                const volEl = p.querySelector('.pipe-volume-value');
+
+                const ext = readPositive(extEl, 'Extensão (m)', label);
+                const diam = readPositive(diamEl, 'Diâmetro externo (mm)', label);
+                const sdr = readPositive(sdrEl, 'SDR', label);
+
+                let err = null;
+                if (ext.error) err = { msg: ext.error, el: extEl };
+                else if (diam.error) err = { msg: diam.error, el: diamEl };
+                else if (sdr.error) err = { msg: sdr.error, el: sdrEl };
+                else if (sdr.value <= 2) err = { msg: 'O SDR deve ser maior que 2' + label, el: sdrEl };
+
+                if (err) {
+                    volEl.textContent = '—';
+                    if (!firstError) firstError = err;
+                    return;
+                }
+
+                const r = calculatePipeVolume(ext.value, diam.value, sdr.value);
+                volEl.textContent = fmtBR(r.volume, 4) + ' m³';
+                vg += r.volume;
+                pipeResults.push({ ext: ext.value, diam: diam.value, sdr: sdr.value, r: r });
+            });
+
+            // Tipo de instalação
+            const typeEl = document.getElementById('installType');
+            if (!typeEl.value) {
+                return fail('Por favor, selecione o Tipo de instalação', typeEl);
+            }
+
+            if (firstError) {
+                return fail(firstError.msg, firstError.el);
+            }
+
+            // Instrumento
+            const classEl = document.getElementById('instClass');
+            const scaleEl = document.getElementById('instScale');
+            const cls = readPositive(classEl, 'Classe de exatidão (%)', '');
+            if (cls.error) return fail(cls.error, classEl);
+            const scale = readPositive(scaleEl, 'Fundo de escala (bar)', '');
+            if (scale.error) return fail(scale.error, scaleEl);
+
+            // Resultados do cálculo
+            const xi = cls.value * scale.value / 100;   // Resolução do instrumento (bar)
+            const tminH = vg * xi / QT_MAX;              // Tempo mínimo (h)
+            const tminMin = ceilMinutes(tminH);          // Tempo mínimo (min)
+
+            // Tempo adotado (conforme normativo)
+            const normMin = NORMATIVE_MIN_H[typeEl.value];
+            const byCalc = tminH > normMin;
+            const adoptH = byCalc ? tminH : normMin;
+            const adoptMin = ceilMinutes(adoptH);
+
+            document.getElementById('resVg').textContent = fmtBR(vg, 4) + ' m³';
+            document.getElementById('resXi').textContent = fmtBR(xi, 4) + ' bar';
+            document.getElementById('resTminH').textContent = fmtBR(tminH, 2) + ' h';
+            document.getElementById('resTminMin').textContent = tminMin + ' min';
+
+            document.getElementById('resAdoptH').textContent = fmtBR(adoptH, 2) + ' h';
+            document.getElementById('resAdoptMin').textContent = adoptMin + ' min';
+            document.getElementById('resCriteria').textContent = byCalc
+                ? 'Definido pelo cálculo'
+                : 'Definido pelo mínimo normativo (' + normMin + ' h)';
+
+            const typeName = typeEl.options[typeEl.selectedIndex].text;
+            document.getElementById('resultDetailsTempo').innerHTML = `
+                <p><strong>Tipo de instalação:</strong> ${typeName} (mínimo normativo: ${normMin} h)</p>
+                <p><strong>Cálculo:</strong> T<sub>min</sub> = ${fmtBR(vg, 4)} × ${fmtBR(xi, 4)} ÷ 0,025 = ${fmtBR(tminH, 2)} h</p>
+                <p><strong>Adotado:</strong> maior valor entre ${fmtBR(tminH, 2)} h e ${normMin} h = ${fmtBR(adoptH, 2)} h</p>
+            `;
+
+            // Dados para "Copiar resultado" e relatório PDF
+            const pipeRows = pipeResults.map(function(pr, i) {
+                return ['Tubulação ' + (i + 1),
+                    fmtBR(pr.ext, 2) + ' m · Ø ' + fmtBR(pr.diam, 1) + ' mm · SDR ' + fmtBR(pr.sdr, 1) +
+                    ' → ' + fmtBR(pr.r.volume, 4) + ' m³'];
+            });
+            setReport('tab-tempo', {
+                title: 'Cálculo Tempo de Teste',
+                sections: [
+                    {
+                        heading: 'Dados de entrada',
+                        rows: [['Tipo de instalação', typeName]].concat(pipeRows).concat([
+                            ['Classe de exatidão (%)', fmtBR(cls.value, 2) + ' %'],
+                            ['Fundo de escala (bar)', fmtBR(scale.value, 2) + ' bar'],
+                            ['qt máx', '0,025 Nm³/h']
+                        ])
+                    },
+                    {
+                        heading: 'Resultados do cálculo',
+                        rows: [
+                            ['Volume Geométrico da Tubulação', fmtBR(vg, 4) + ' m³'],
+                            ['Resolução do Instrumento (bar)', fmtBR(xi, 4) + ' bar'],
+                            ['Tempo Mínimo (h)', fmtBR(tminH, 2) + ' h'],
+                            ['Tempo Mínimo (min)', tminMin + ' min'],
+                            ['Mínimo normativo', normMin + ' h']
+                        ]
+                    }
+                ],
+                highlight: {
+                    heading: 'Tempo de teste adotado',
+                    rows: [
+                        ['Tempo de Teste Adotado (h)', fmtBR(adoptH, 2) + ' h'],
+                        ['Tempo de Teste Adotado (min)', adoptMin + ' min'],
+                        ['Critério', byCalc ? 'Definido pelo cálculo' : 'Definido pelo mínimo normativo (' + normMin + ' h)']
+                    ]
+                },
+                note: 'Tmin = Vg × ξ ÷ qt,máx (qt,máx = 0,025 Nm³/h); ξ = Classe (%) × Fundo de escala (bar) ÷ 100. ' +
+                      'Volume por tubulação: e = D ÷ SDR; Di = D − 2e; A = π × (Di/1000)² ÷ 4; V = A × Extensão. ' +
+                      'Adota-se o maior valor entre Tmin e o mínimo normativo (Rede ou Rede + Ramal: 6 h; Ramal: 1 h).'
+            });
+
+            calcBox.classList.add('show');
+            finalBox.classList.add('show');
+            if (showErrors) {
+                finalBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Limpa a tela (volta a ter uma única tubulação)
+        function clearTempo() {
+            document.getElementById('installType').value = '';
+            document.getElementById('instClass').value = '';
+            document.getElementById('instScale').value = '';
+            document.getElementById('pipesList').innerHTML = '';
+            addPipe(false);
+            document.getElementById('errorMessageTempo').classList.remove('show');
+            document.getElementById('installType').focus();
+        }
+
+        // Enter avança para o próximo campo; no último, calcula
+        function setupTempoEnterNavigation() {
+            const inputs = Array.from(document.querySelectorAll('#tab-tempo .tempo-input'));
+            inputs.forEach(function(el, i) {
+                el.onkeypress = function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (i < inputs.length - 1) inputs[i + 1].focus();
+                        else calculateTempo(true);
+                    }
+                };
+            });
+        }
+
+        // Cálculo automático ao alterar os campos fixos
+        ['installType', 'instClass', 'instScale'].forEach(function(id) {
+            const el = document.getElementById(id);
+            el.addEventListener('input', function() { calculateTempo(false); });
+            el.addEventListener('change', function() { calculateTempo(false); });
+        });
+
+        // Cria a primeira tubulação
+        addPipe(false);
+
         // Registrar Service Worker para PWA (offline)
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('data:application/javascript,' + encodeURIComponent(`
@@ -1237,10 +2361,7 @@
             });
         }
 
-        // Focar no primeiro input ao carregar
-        window.addEventListener('load', function() {
-            document.querySelector('#segmentsList .input-diameter').focus();
-        });
+        // O app abre na capa (tela inicial)
     </script>
 </body>
 </html>
